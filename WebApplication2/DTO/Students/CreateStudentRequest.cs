@@ -5,11 +5,17 @@ namespace IE3_P1.DTO.Students
     public class CreateStudentRequest
     {
         [Required]
-        public string? Name { get; set; }
-        public string? Email { get; set; }
-        public string? Gender { get; set; }
-        public int? CourseId { get; set; }
-    }
+        [StringLength(200)]
+        public string Name { get; set; } = default!;
 
-  
+        [Required]
+        [EmailAddress]
+        [StringLength(200)]
+        public string Email { get; set; } = default!;
+
+        [Required]
+        public string Gender { get; set; } = default!;
+
+        public int CourseId { get; set; }
+    }
 }
